@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusFlow | Sign up</title>
+
+  <style>
+    :root {
+      --navy: #182850;
+      --blue: #3569df;
+      --ink: #17213f;
+      --muted: #6d7590;
+      --line: #dce1ec;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: var(--ink);
+    }
+
+    .page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .welcome {
+      background: var(--navy);
+      color: #fff;
+      padding: clamp(35px, 9vw, 130px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .welcome h1 {
+      font: 700 clamp(36px, 5vw, 60px)/1.1 Georgia, serif;
+      margin: auto 0 18px;
+    }
+
+    .welcome p {
+      color: #c7d4f5;
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 430px;
+    }
+
+    .form-area {
+      display: grid;
+      place-items: center;
+      padding: 34px;
+    }
+
+    .card {
+      width: min(430px, 100%);
+    }
+
+    h2 {
+      font: 700 32px Georgia, serif;
+      margin: 0 0 8px;
+    }
+
+    .sub {
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0 0 25px;
+    }
+
+    .field {
+      margin: 14px 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      font: 15px Arial;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: 2px solid #dbe6ff;
+      border-color: #7fa5ff;
+    }
+
+    .role-fields {
+      display: none;
+    }
+
+    .role-fields.show {
+      display: block;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .error {
+      min-height: 17px;
+      color: #bd4357;
+      font-size: 12px;
+      margin: 10px 0;
+    }
+
+    .success {
+      color: #218838;
+      font-size: 13px;
+      min-height: 17px;
+      margin: 10px 0;
+    }
+
+    .signup {
+      width: 100%;
+      border: 0;
+      border-radius: 7px;
+      padding: 13px;
+      background: var(--blue);
+      color: #fff;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .signup:hover {
+      background: #2858c5;
+    }
+
+    .signup:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 19px;
+    }
+
+    .note a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    @media (max-width: 700px) {
+      .page {
+        grid-template-columns: 1fr;
+      }
+
+      .welcome {
+        min-height: 280px;
+        padding: 35px;
+      }
+
+      .welcome h1 {
+        margin-top: 55px;
+      }
+
+      .form-area {
+        padding: 35px 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="page">
+
+    <!-- LEFT SIDE -->
+    <section class="welcome">
+
+      <div class="brand">✦ CampusFlow</div>
+
+      <h1>Create your account.</h1>
+
+      <p>
+        Join the secure approval system for leave,
+        permission, and hostel letters.
+      </p>
+
+    </section>
+
+
+    <!-- RIGHT SIDE -->
+    <section class="form-area">
+
+      <form class="card" id="signup-form">
+
+        <h2>Sign up</h2>
+
+        <p class="sub">
+          Choose your account type and enter the required details.
+        </p>
+
+
+        <!-- ACCOUNT TYPE -->
+        <div class="field">
+
+          <label for="role">
+            Account type
+          </label>
+
+          <select id="role" required>
+
+            <option value="student">
+              Student
+            </option>
+
+            <option value="faculty">
+              Faculty
+            </option>
+
+            <option value="hod">
+              HOD
+            </option>
+
+            <option value="warden">
+              Hostel Warden
+            </option>
+
+            <option value="parent">
+              Parent
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- STUDENT -->
+        <div
+          class="role-fields show"
+          id="student-fields"
+        >
+
+          <div class="field">
+
+            <label for="student-name">
+              Name
+            </label>
+
+            <input
+              id="student-name"
+              type="text"
+              placeholder="Your name"
+            >
+
+          </div>
+
+
+          <div class="field">
+
+            <label for="student-register">
+              Register number
+            </label>
+
+            <input
+              id="student-register"
+              type="text"
+              placeholder="e.g. 23CS001"
+            >
+
+          </div>
+
+
+          <div class="field">
+
+            <label for="student-email">
+              College email
+            </label>
+
+            <input
+              id="student-email"
+              type="email"
+              placeholder="name@college.edu"
+            >
+
+          </div>
+
+
+          <div class="field">
+
+            <label for="student-phone">
+              Phone number
+            </label>
+
+            <input
+              id="student-phone"
+              type="tel"
+              placeholder="+91 98765 43210"
+            >
+
+          </div>
+
+        </div>
+
+
+        <!-- FACULTY / HOD / WARDEN -->
+        <div
+          class="role-fields"
+          id="staff-fields"
+        >
+
+          <div class="field">
+
+            <label for="staff-name">
+              Name
+            </label>
+
+            <input
+              id="staff-name"
+              type="text"
+              placeholder="Your name"
+            >
+
+          </div>
+
+
+          <div class="field">
+
+            <label for="staff-designation">
+              Designation
+            </label>
+
+            <input
+              id="staff-designation"
+              type="text"
+              placeholder="e.g. Class Advisor"
+            >
+
+          </div>
+
+
+          <div class="field">
+
+            <label for="staff-email">
+              College email
+            </label>
+
+            <input
+              id="staff-email"
+              type="email"
+              placeholder="name@college.edu"
+            >
+
+          </div>
+
+
+          <div class="field">
+
+            <label for="staff-phone">
+              Phone number
+            </label>
+
+            <input
+              id="staff-phone"
+              type="tel"
+              placeholder="+91 98765 43210"
+            >
+
+          </div>
+
+        </div>
+
+
+        <!-- PARENT -->
+        <div
+          class="role-fields"
+          id="parent-fields"
+        >
+
+          <div class="field">
+
+            <label for="parent-name">
+              Name
+            </label>
+
+            <input
+              id="parent-name"
+              type="text"
+              placeholder="Your name"
+            >
+
+          </div>
+
+
+          <div class="field">
+
+            <label for="mother-name">
+              Mother's name (M/O)
+            </label>
+
+            <input
+              id="mother-name"
+              type="text"
+            >
+
+          </div>
+
+
+          <div class="field">
+
+            <label for="father-name">
+              Father's name (F/O)
+            </label>
+
+            <input
+              id="father-name"
+              type="text"
+            >
+
+          </div>
+
+
+          <div class="field">
+
+            <label for="parent-email">
+              Email
+              <span style="font-weight:normal;color:#6d7590">
+                (optional)
+              </span>
+            </label>
+
+            <input
+              id="parent-email"
+              type="email"
+              placeholder="parent@email.com"
+            >
+
+          </div>
+
+
+          <div class="field">
+
+            <label for="parent-phone">
+              Phone number
+            </label>
+
+            <input
+              id="parent-phone"
+              type="tel"
+              placeholder="+91 98765 43210"
+            >
+
+          </div>
+
+        </div>
+
+
+        <!-- PASSWORD -->
+        <div class="field">
+
+          <label for="password">
+            Password
+          </label>
+
+          <input
+            id="password"
+            type="password"
+            required
+          >
+
+          <small class="hint">
+            8+ characters with uppercase,
+            lowercase, number, and symbol.
+          </small>
+
+        </div>
+
+
+        <!-- CONFIRM PASSWORD -->
+        <div class="field">
+
+          <label for="confirm">
+            Confirm password
+          </label>
+
+          <input
+            id="confirm"
+            type="password"
+            required
+          >
+
+        </div>
+
+
+        <!-- ERROR -->
+        <p
+          class="error"
+          id="error"
+        ></p>
+
+
+        <!-- SUCCESS -->
+        <p
+          class="success"
+          id="success"
+        ></p>
+
+
+        <!-- BUTTON -->
+        <button
+          class="signup"
+          id="signup-button"
+          type="submit"
+        >
+          Create account
+        </button>
+
+
+        <p class="note">
+          Already have an account?
+          <a href="login.html">Log in</a>
+        </p>
+
+      </form>
+
+    </section>
+
+  </main>
+
+
+  <!-- SUPABASE LIBRARY -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+  <script>
+
+    // ==========================================
+    // SUPABASE CONNECTION
+    // ==========================================
+
+    const SUPABASE_URL =
+      "https://rnwegrpgmkgfkahguaeu.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_5v4EjWtYaoUxr11jUf9cZw_HXuacU5U";
+
+    const supabaseClient =
+      window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+      );
+
+
+    // ==========================================
+    // GET HTML ELEMENTS
+    // ==========================================
+
+    const role =
+      document.getElementById("role");
+
+    const form =
+      document.getElementById("signup-form");
+
+    const error =
+      document.getElementById("error");
+
+    const success =
+      document.getElementById("success");
+
+    const signupButton =
+      document.getElementById("signup-button");
+
+
+    // ==========================================
+    // ROLE CHANGE
+    // ==========================================
+
+    function selectRole() {
+
+      const value = role.value;
+
+
+      // Student
+
+      document
+        .getElementById("student-fields")
+        .classList.toggle(
+          "show",
+          value === "student"
+        );
+
+
+      // Faculty / HOD / Warden
+
+      document
+        .getElementById("staff-fields")
+        .classList.toggle(
+          "show",
+          ["faculty", "hod", "warden"].includes(value)
+        );
+
+
+      // Parent
+
+      document
+        .getElementById("parent-fields")
+        .classList.toggle(
+          "show",
+          value === "parent"
+        );
+
+
+      error.textContent = "";
+      success.textContent = "";
+    }
+
+
+    role.addEventListener(
+      "change",
+      selectRole
+    );
+
+
+    // ==========================================
+    // SIGNUP FORM
+    // ==========================================
+
+    form.addEventListener(
+      "submit",
+      async function(e) {
+
+        e.preventDefault();
+
+
+        error.textContent = "";
+        success.textContent = "";
+
+
+        signupButton.disabled = true;
+
+        signupButton.textContent =
+          "Creating account...";
+
+
+        // ======================================
+        // PASSWORD VALIDATION
+        // ======================================
+
+        const password =
+          document
+            .getElementById("password")
+            .value;
+
+
+        const confirm =
+          document
+            .getElementById("confirm")
+            .value;
+
+
+        const valid =
+          password.length >= 8 &&
+          /[a-z]/.test(password) &&
+          /[A-Z]/.test(password) &&
+          /[0-9]/.test(password) &&
+          /[^A-Za-z0-9]/.test(password);
+
+
+        if (!valid) {
+
+          error.textContent =
+            "Password must contain 8+ characters, uppercase, lowercase, number, and symbol.";
+
+
+          signupButton.disabled = false;
+
+          signupButton.textContent =
+            "Create account";
+
+          return;
+        }
+
+
+        // ======================================
+        // CONFIRM PASSWORD
+        // ======================================
+
+        if (password !== confirm) {
+
+          error.textContent =
+            "Passwords do not match.";
+
+
+          signupButton.disabled = false;
+
+          signupButton.textContent =
+            "Create account";
+
+          return;
+        }
+
+
+        // ======================================
+        // GET ROLE
+        // ======================================
+
+        const selectedRole =
+          role.value;
+
+
+        // ======================================
+        // VARIABLES
+        // ======================================
+
+        let name = "";
+
+        let registerNumber = "";
+
+        let designation = "";
+
+        let motherName = "";
+
+        let fatherName = "";
+
+        let email = "";
+
+        let phone = "";
+
+
+        // ======================================
+        // STUDENT
+        // ======================================
+
+        if (
+          selectedRole === "student"
+        ) {
+
+          name =
+            document
+              .getElementById("student-name")
+              .value
+              .trim();
+
+
+          registerNumber =
+            document
+              .getElementById("student-register")
+              .value
+              .trim();
+
+
+          email =
+            document
+              .getElementById("student-email")
+              .value
+              .trim();
+
+
+          phone =
+            document
+              .getElementById("student-phone")
+              .value
+              .trim();
+
+
+          if (
+            !name ||
+            !registerNumber ||
+            !email ||
+            !phone
+          ) {
+
+            error.textContent =
+              "Please fill all student details.";
+
+
+            signupButton.disabled = false;
+
+            signupButton.textContent =
+              "Create account";
+
+            return;
+          }
+        }
+
+
+        // ======================================
+        // FACULTY / HOD / WARDEN
+        // ======================================
+
+        if (
+          selectedRole === "faculty" ||
+          selectedRole === "hod" ||
+          selectedRole === "warden"
+        ) {
+
+          name =
+            document
+              .getElementById("staff-name")
+              .value
+              .trim();
+
+
+          designation =
+            document
+              .getElementById("staff-designation")
+              .value
+              .trim();
+
+
+          email =
+            document
+              .getElementById("staff-email")
+              .value
+              .trim();
+
+
+          phone =
+            document
+              .getElementById("staff-phone")
+              .value
+              .trim();
+
+
+          if (
+            !name ||
+            !email ||
+            !phone
+          ) {
+
+            error.textContent =
+              "Please fill all required staff details.";
+
+
+            signupButton.disabled = false;
+
+            signupButton.textContent =
+              "Create account";
+
+            return;
+          }
+        }
+
+
+        // ======================================
+        // PARENT
+        // ======================================
+
+        if (
+          selectedRole === "parent"
+        ) {
+
+          name =
+            document
+              .getElementById("parent-name")
+              .value
+              .trim();
+
+
+          motherName =
+            document
+              .getElementById("mother-name")
+              .value
+              .trim();
+
+
+          fatherName =
+            document
+              .getElementById("father-name")
+              .value
+              .trim();
+
+
+          email =
+            document
+              .getElementById("parent-email")
+              .value
+              .trim();
+
+
+          phone =
+            document
+              .getElementById("parent-phone")
+              .value
+              .trim();
+
+
+          if (
+            !name ||
+            !motherName ||
+            !fatherName ||
+            !phone
+          ) {
+
+            error.textContent =
+              "Please fill all required parent details.";
+
+
+            signupButton.disabled = false;
+
+            signupButton.textContent =
+              "Create account";
+
+            return;
+          }
+        }
+
+
+        // ======================================
+        // CREATE SUPABASE AUTH ACCOUNT
+        // ======================================
+
+        const {
+          data,
+          error: authError
+        } =
+          await supabaseClient.auth.signUp({
+
+            email: email,
+
+            password: password,
+
+            options: {
+
+              data: {
+
+                role:
+                  selectedRole,
+
+                name:
+                  name,
+
+                register_number:
+                  registerNumber || null,
+
+                designation:
+                  designation || null,
+
+                mother_name:
+                  motherName || null,
+
+                father_name:
+                  fatherName || null,
+
+                phone:
+                  phone || null
+
+              }
+
+            }
+
+          });
+
+
+        // ======================================
+        // AUTH ERROR
+        // ======================================
+
+        if (authError) {
+
+          error.textContent =
+            authError.message;
+
+
+          signupButton.disabled = false;
+
+          signupButton.textContent =
+            "Create account";
+
+          return;
+        }
+
+
+        // ======================================
+        // CHECK USER
+        // ======================================
+
+        if (!data.user) {
+
+          error.textContent =
+            "Account could not be created. Please try again.";
+
+
+          signupButton.disabled = false;
+
+          signupButton.textContent =
+            "Create account";
+
+          return;
+        }
+
+
+        // ======================================
+        // SUCCESS
+        // ======================================
+
+        success.textContent =
+          "Account created successfully! Please check your email to verify your account.";
+
+
+        form.reset();
+
+
+        selectRole();
+
+
+        signupButton.disabled = false;
+
+        signupButton.textContent =
+          "Create account";
+
+      }
+    );
+
+  </script>
+
+</body>
+</html>

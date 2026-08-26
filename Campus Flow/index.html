@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusFlow | Kongu Engineering College</title>
+
+    <style>
+        /* =========================
+           BASIC RESET
+        ========================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f4f8ff;
+            color: #123;
+        }
+
+        /* =========================
+           HEADER
+        ========================== */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 18px 8%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            background: rgba(10, 40, 90, 0.75);
+            backdrop-filter: blur(8px);
+
+            color: #fff;
+            z-index: 1000;
+        }
+
+        header div {
+            font-size: 20px;
+        }
+
+        header nav {
+            display: flex;
+            align-items: center;
+        }
+
+        header nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 22px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        header nav a:hover {
+            color: #8db5ff;
+        }
+
+        /* =========================
+           HERO SECTION
+        ========================== */
+
+        .hero {
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    rgba(0, 30, 70, 0.6),
+                    rgba(0, 30, 70, 0.6)
+                ),
+                url("kec-gate.webp");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+            color: #fff;
+
+            padding: 100px 20px 40px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .college-name {
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 {
+            font-size: 58px;
+            margin: 10px 0;
+        }
+
+        .hero h2 {
+            font-size: 28px;
+            margin: 15px 0;
+            font-weight: normal;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        /* =========================
+           BUTTONS
+        ========================== */
+
+        .btn {
+            display: inline-block;
+            margin: 20px 8px 10px;
+
+            padding: 14px 28px;
+
+            border-radius: 30px;
+
+            text-decoration: none;
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .primary {
+            background: #2f6df6;
+            color: #fff;
+        }
+
+        .primary:hover {
+            background: #1e55d0;
+            transform: translateY(-2px);
+        }
+
+        .secondary {
+            border: 2px solid #fff;
+            color: #fff;
+        }
+
+        .secondary:hover {
+            background: #fff;
+            color: #123;
+        }
+
+        /* =========================
+           GENERAL SECTION
+        ========================== */
+
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            color: #0a3d91;
+            margin-bottom: 15px;
+        }
+
+        .section-text {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            color: #5f6b80;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           ABOUT SECTION
+        ========================== */
+
+        #about {
+            background: #f4f8ff;
+        }
+
+        /* =========================
+           CARDS
+        ========================== */
+
+        .cards {
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fit,
+                    minmax(220px, 1fr)
+                );
+
+            gap: 20px;
+        }
+
+        .card {
+            background: #fff;
+
+            padding: 25px;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 8px 20px
+                rgba(0, 0, 0, 0.08);
+
+            text-align: center;
+
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 12px 25px
+                rgba(0, 0, 0, 0.12);
+        }
+
+        .card h3 {
+            color: #0a3d91;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #68738a;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           WORKFLOW SECTION
+        ========================== */
+
+        .workflow {
+            background: #fff;
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .step {
+            flex: 1;
+
+            min-width: 160px;
+
+            background: #f4f8ff;
+
+            padding: 25px;
+
+            border-radius: 10px;
+
+            text-align: center;
+
+            box-shadow:
+                0 5px 15px
+                rgba(0, 0, 0, 0.08);
+        }
+
+        .step-number {
+            width: 45px;
+            height: 45px;
+
+            margin: 0 auto 15px;
+
+            border-radius: 50%;
+
+            background: #2f6df6;
+            color: #fff;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .step h3 {
+            color: #0a3d91;
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            color: #68738a;
+            line-height: 1.5;
+        }
+
+        /* =========================
+           STATS SECTION
+        ========================== */
+
+        .stats-section {
+            background: #f4f8ff;
+        }
+
+        .stats {
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fit,
+                    minmax(180px, 1fr)
+                );
+
+            gap: 20px;
+
+            text-align: center;
+        }
+
+        .stat {
+            background: #0a3d91;
+
+            color: #fff;
+
+            padding: 30px;
+
+            border-radius: 10px;
+        }
+
+        .stat h2 {
+            font-size: 35px;
+            margin-bottom: 8px;
+        }
+
+        .stat p {
+            font-size: 16px;
+        }
+
+        /* =========================
+           CALL TO ACTION
+        ========================== */
+
+        .cta {
+            background: #0a3d91;
+            color: #fff;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            margin-bottom: 15px;
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            background: #062b68;
+
+            color: #fff;
+
+            text-align: center;
+
+            padding: 25px;
+        }
+
+        footer h3 {
+            margin-bottom: 8px;
+        }
+
+        footer p {
+            color: #d5e2ff;
+        }
+
+        /* =========================
+           MOBILE RESPONSIVE
+        ========================== */
+
+        @media (max-width: 768px) {
+
+            header {
+                padding: 15px 5%;
+            }
+
+            header div {
+                font-size: 17px;
+            }
+
+            header nav a {
+                margin-left: 10px;
+                font-size: 14px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero h2 {
+                font-size: 20px;
+            }
+
+            .college-name {
+                font-size: 14px;
+            }
+
+            .hero-description {
+                font-size: 15px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .timeline {
+                flex-direction: column;
+            }
+
+            .step {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            header nav a {
+                margin: 0 7px;
+            }
+
+            .hero {
+                padding-top: 140px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero h2 {
+                font-size: 18px;
+            }
+
+            .btn {
+                display: block;
+                margin: 12px auto;
+                max-width: 220px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header>
+
+        <div>
+            <b>✦ CampusFlow</b>
+        </div>
+
+        <nav>
+            <a href="login.html">Login</a>
+            <a href="signup.html">Sign Up</a>
+        </nav>
+
+    </header>
+
+
+    <!-- =========================
+         HERO
+    ========================== -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <p class="college-name">
+                KONGU ENGINEERING COLLEGE
+            </p>
+
+            <h1>
+                CampusFlow
+            </h1>
+
+            <h2>
+                Digital Leave & Permission Management System
+            </h2>
+
+            <p class="hero-description">
+                Secure • Smart • Transparent • Paperless
+            </p>
+
+            <div>
+
+                <a
+                    class="btn primary"
+                    href="signup.html"
+                >
+                    Get Started
+                </a>
+
+                <a
+                    class="btn secondary"
+                    href="#about"
+                >
+                    Learn More
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         ABOUT
+    ========================== -->
+
+    <section id="about">
+
+        <h2 class="section-title">
+            About CampusFlow
+        </h2>
+
+        <p class="section-text">
+            CampusFlow is a digital leave and permission
+            management system designed to simplify the
+            process of requesting, reviewing and approving
+            student permissions within the college.
+        </p>
+
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>
+                    📄 Paperless
+                </h3>
+
+                <p>
+                    Submit leave and permission requests
+                    digitally without using paper forms.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>
+                    🔒 Secure
+                </h3>
+
+                <p>
+                    Student requests and account information
+                    are managed through a secure system.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>
+                    ⚡ Fast
+                </h3>
+
+                <p>
+                    Submit requests and receive decisions
+                    more quickly through a digital workflow.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>
+                    📊 Transparent
+                </h3>
+
+                <p>
+                    Track the status of your leave and
+                    permission requests easily.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         WORKFLOW
+    ========================== -->
+
+    <section class="workflow">
+
+        <h2 class="section-title">
+            How CampusFlow Works
+        </h2>
+
+        <p class="section-text">
+            A simple digital workflow for students,
+            faculty and administrators.
+        </p>
+
+
+        <div class="timeline">
+
+            <div class="step">
+
+                <div class="step-number">
+                    1
+                </div>
+
+                <h3>
+                    Sign Up
+                </h3>
+
+                <p>
+                    Create your CampusFlow account.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    2
+                </div>
+
+                <h3>
+                    Apply
+                </h3>
+
+                <p>
+                    Submit a leave or permission request.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    3
+                </div>
+
+                <h3>
+                    Review
+                </h3>
+
+                <p>
+                    Faculty can review the submitted request.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    4
+                </div>
+
+                <h3>
+                    Approval
+                </h3>
+
+                <p>
+                    The request is approved or rejected.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    5
+                </div>
+
+                <h3>
+                    Track
+                </h3>
+
+                <p>
+                    Students can check their request status.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         STATS
+    ========================== -->
+
+    <section class="stats-section">
+
+        <h2 class="section-title">
+            CampusFlow
+        </h2>
+
+        <p class="section-text">
+            Making campus permission management
+            simple and efficient.
+        </p>
+
+
+        <div class="stats">
+
+            <div class="stat">
+
+                <h2>
+                    100%
+                </h2>
+
+                <p>
+                    Digital Process
+                </p>
+
+            </div>
+
+
+            <div class="stat">
+
+                <h2>
+                    24/7
+                </h2>
+
+                <p>
+                    Access
+                </p>
+
+            </div>
+
+
+            <div class="stat">
+
+                <h2>
+                    1
+                </h2>
+
+                <p>
+                    Unified Platform
+                </p>
+
+            </div>
+
+
+            <div class="stat">
+
+                <h2>
+                    0
+                </h2>
+
+                <p>
+                    Paper Forms
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         CALL TO ACTION
+    ========================== -->
+
+    <section class="cta">
+
+        <h2>
+            Ready to use CampusFlow?
+        </h2>
+
+        <p>
+            Create your account and start managing
+            your leave and permission requests digitally.
+        </p>
+
+        <a
+            class="btn primary"
+            href="signup.html"
+        >
+            Get Started
+        </a>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <h3>
+            ✦ CampusFlow
+        </h3>
+
+        <p>
+            Kongu Engineering College
+        </p>
+
+        <p>
+            Digital Leave & Permission Management System
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

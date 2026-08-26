@@ -1,0 +1,22 @@
+[
+  {
+    "type": "student",
+    "email": "student@kongu.edu",
+    "password": "1234"
+  },
+  {
+    "type": "parents",
+    "email": "parents@gmail.com",
+    "password": "1234"
+  },
+  {
+    "type": "class_advisor",
+    "email": "advisor@kongu.edu",
+    "password": "1234"
+  },
+  {
+    "type": "head_of_department",
+    "email": "hod@kongu.edu",
+    "password": "1234"
+  }
+]
